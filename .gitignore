@@ -1,0 +1,10 @@
+# Ignore system files
+.DS_Store
+Thumbs.db
+
+# Ignore environment files
+config.php
+.env
+
+# Ignore vendor folders if later used
+/vendor
