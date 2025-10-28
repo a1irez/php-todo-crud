@@ -14,6 +14,7 @@
   <title>Task Manager</title>
 </head>
 <body>
+  <h1>ToDo App</h1>
   <div id="main">
   <div id="show">
        
@@ -21,6 +22,7 @@
     <?php foreach ($todos as $todo): ?>
       <div class="tsk-wrp">
       <p><?= htmlspecialchars($todo['title']) ?></p>
+      <a href="delete.php?id=<?php echo $todo['id']; ?>">❌</a>
       </div>
     <?php endforeach; ?>
     
