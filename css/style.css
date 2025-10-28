@@ -1,0 +1,38 @@
+#main {
+    
+    display: flex;
+    align-items: flex-start; /* Add this */
+    gap: 20px; /* Space between children */
+    padding: 20px;
+}
+
+#show {
+    border: 1px solid #d1d1d1; 
+    padding: 20px; 
+    margin: 20px; 
+    border-radius: 10px;
+    flex-grow: 1;
+}
+
+#form-wrp {
+    border: 1px solid #d1d1d1; 
+    padding: 20px; 
+    margin: 20px; 
+    border-radius: 10px;
+    flex-grow: 1;
+}
+
+.add {
+    padding: 5px 20px; 
+    border-radius: 5px; 
+    margin-top: 20px; 
+    border: 1px solid #a8a7a7;
+}
+
+.tsk-wrp {
+    border: 1px solid #d1d1d1; 
+    padding: 10px 20px; 
+    border-radius: 5px;
+
+
+}
