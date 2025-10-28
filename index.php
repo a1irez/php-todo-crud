@@ -25,12 +25,6 @@
   <title>Document</title>
 </head>
 <body>
-  <form action="panel.php" method="POST">
-    <label for="user">User Name</label>
-    <input type="text" name="user" id="user">
-    <label for="email">Email</label>
-    <input type="email" name="email" id="email">
-    <button type="submit" name="submit">Submit</button>
-  </form>
+  
 </body>
 </html>
