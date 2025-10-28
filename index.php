@@ -10,6 +10,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href='https://fonts.googleapis.com/css?family=Poppins' rel='stylesheet'>
   <link rel="stylesheet" href="css/style.css">
   <title>Task Manager</title>
 </head>
@@ -21,8 +22,15 @@
     <h3>Task List</h3>   
     <?php foreach ($todos as $todo): ?>
       <div class="tsk-wrp">
-      <p><?= htmlspecialchars($todo['title']) ?></p>
-      <a href="delete.php?id=<?php echo $todo['id']; ?>">❌</a>
+      <p>
+        <?= htmlspecialchars($todo['title']) ?>
+        <span><?php if($todo['is_done']==0){ ?>
+          <a class="link" href="toggle.php?id=<?= $todo['id']; ?>">⏳</a>
+          <?php }else{ ?>
+            <a class="link" href="toggle.php?id=<?= $todo['id']; ?>">✅</a>
+          <?php } ?></span>
+      </p>
+      <a class="link" href="delete.php?id=<?php echo $todo['id']; ?>">❌</a>
       </div>
     <?php endforeach; ?>
     
