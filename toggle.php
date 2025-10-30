@@ -1,11 +1,11 @@
 <?php
-
+session_start();
 require 'db.php';
 
-$stmt = $conn->prepare('UPDATE todos SET is_done = 1 - is_done WHERE id = ?');
-$stmt->execute([$_GET['id']]);
+$stmt = $conn->prepare('UPDATE todos SET is_done = 1 - is_done WHERE user_id = ?');
+$stmt->execute([$_SESSION['user_id']]);
 
-header("Location: index.php");
+header("Location: dashboard.php");
 exit();
 
 ?>

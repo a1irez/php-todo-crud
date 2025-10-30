@@ -1,4 +1,5 @@
 <?php
+  session_start();
   require 'db.php';
   $stmt = $conn->prepare("SELECT * FROM todos");
   $stmt->execute();
@@ -32,6 +33,10 @@
         <input class="input-field" type="email" name="email" id="login-email" placeholder="Email" required>
         <input class="input-field" type="password" name="password" id="login-password" placeholder="Password" required>
         <button type="submit" class="submit-btn">Login</button>
+        <?php if(isset($_SESSION['error'])): ?>
+          <p style="color:red;"><?= $_SESSION['error']; ?></p>
+          <?php unset($_SESSION['error']); ?>
+          <?php endif; ?>
       </form>
     </div>
   </div>

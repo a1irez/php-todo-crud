@@ -1,9 +1,10 @@
 <?php
+session_start();
 require "db.php";
 
-$stmt = $conn->prepare('DELETE FROM todos WHERE id=?');
-$stmt->execute([$_GET["id"]]);
+$stmt = $conn->prepare('DELETE FROM todos WHERE user_id=?');
+$stmt->execute([$_SESSION['user_id']]);
 
-header("Location: index.php");
+header("Location: dashboard.php");
 exit();
 ?>

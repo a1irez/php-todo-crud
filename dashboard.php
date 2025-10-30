@@ -7,8 +7,9 @@ if (!isset($_SESSION["user_id"])) {
 ?>
 <?php
   require 'db.php';
-  $stmt = $conn->prepare("SELECT * FROM todos");
-  $stmt->execute();
+  $stmt = $conn->prepare("SELECT * FROM todos WHERE user_id = ? ORDER BY id DESC");
+  $stmt->execute([$_SESSION['user_id']]);
+
   $todos = $stmt->fetchAll();
 ?>
 
@@ -23,7 +24,10 @@ if (!isset($_SESSION["user_id"])) {
 </head>
 <body>
   <h1>ToDo App</h1>
+  <h3>Hi <?= $_SESSION['username']; ?> 😃</h3>
+  <h4> <a href="logout.php">Log Out</a> 🚪</h4>
   <div id="main">
+    
   <div id="show">
        
     <h3 class="title">Task List 📋</h3> 
